@@ -1,0 +1,774 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Banquinhas Tools API",
+    "version": "1.0.0",
+    "description": "Small deterministic tools for AI agents and programs. Free BASIC plan on RapidAPI; PRO US$19/month."
+  },
+  "servers": [
+    {
+      "url": "https://REPLACE-WITH-RENDER-URL"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/tools/brazil-id-check": {
+      "post": {
+        "summary": "Brazil ID Check",
+        "operationId": "brazil_id_check",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "cpf": "529.982.247-25",
+                "cnpj": "04.252.011/0001-10",
+                "cep": "69900000",
+                "phone": "(68) 99999-1234"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/ptbr-money-date-parser": {
+      "post": {
+        "summary": "PT-BR Money & Date Parser",
+        "operationId": "ptbr_money_date_parser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "Pagar R$ 1.234,56 até 03/04/2027, desconto 10,5%"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/csv-cleaner": {
+      "post": {
+        "summary": "CSV Cleaner & Schema Profiler",
+        "operationId": "csv_cleaner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "csv": "name;age\n Ana ;30\nAna;30\n\nBob;41"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/json-repair-flatten": {
+      "post": {
+        "summary": "JSON Repair & Flatten",
+        "operationId": "json_repair_flatten",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "json": "{\"a\":{\"b\":[1,2,]},}"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/url-utm-cleaner": {
+      "post": {
+        "summary": "URL & UTM Cleaner",
+        "operationId": "url_utm_cleaner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "urls": [
+                  "Example.com/a/?utm_source=x&id=2",
+                  "https://example.com/a?id=2#top"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/email-list-cleaner": {
+      "post": {
+        "summary": "Email List Cleaner",
+        "operationId": "email_list_cleaner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "emails": [
+                  "ANA@Example.com",
+                  "ana@example.com",
+                  "bad",
+                  "x@mailinator.com"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/brazil-address-parser": {
+      "post": {
+        "summary": "Brazil Address Parser",
+        "operationId": "brazil_address_parser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "address": "Av. Paulista, 1000, Bela Vista, São Paulo - SP, 01310-100"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/brazil-business-days": {
+      "post": {
+        "summary": "Brazil Business Days & Holidays",
+        "operationId": "brazil_business_days",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "start": "2026-12-23",
+                "add_business_days": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/pii-redactor": {
+      "post": {
+        "summary": "PII Redactor for Agents",
+        "operationId": "pii_redactor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "ana@x.com CPF 529.982.247-25 tel (68) 99999-1234"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/receipt-text-parser": {
+      "post": {
+        "summary": "Receipt Text Parser",
+        "operationId": "receipt_text_parser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "Café 2 x 15,00\nPão 1 x 8,50\nTOTAL 38,50"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/jwt-decoder": {
+      "post": {
+        "summary": "JWT Decoder & Expiry Check",
+        "operationId": "jwt_decoder",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMiLCJleHAiOjk5OTk5OTk5OTl9.sig"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/cron-explainer": {
+      "post": {
+        "summary": "Cron Expression Explainer",
+        "operationId": "cron_explainer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "expression": "0 9 * * 1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/markdown-table": {
+      "post": {
+        "summary": "CSV to Markdown Table Converter",
+        "operationId": "markdown_table",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "rows": [
+                  {
+                    "name": "Ana",
+                    "score": 10
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/color-contrast": {
+      "post": {
+        "summary": "WCAG Color Contrast Checker",
+        "operationId": "color_contrast",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "foreground": "#000000",
+                "background": "#ffffff"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/text-diff": {
+      "post": {
+        "summary": "Text Diff & Similarity",
+        "operationId": "text_diff",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "a": "hello world",
+                "b": "hello there"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/slug-generator": {
+      "post": {
+        "summary": "Slug & Username Generator",
+        "operationId": "slug_generator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "Açaí do Norte!"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/unit-converter": {
+      "post": {
+        "summary": "Unit Converter API",
+        "operationId": "unit_converter",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "value": 1,
+                "from": "km",
+                "to": "mi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/iban-validator": {
+      "post": {
+        "summary": "IBAN Validator & Parser",
+        "operationId": "iban_validator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "iban": "DE89370400440532013000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/lead-list-cleaner": {
+      "post": {
+        "summary": "Lead List Cleaner & Deduplicator",
+        "operationId": "lead_list_cleaner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "leads": [
+                  {
+                    "name": "Cafe Aroma",
+                    "phone": "+55 68 99999-1234",
+                    "email": "HELLO@CafeAroma.com",
+                    "website": "https://www.cafearoma.com"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/html-to-markdown-rag": {
+      "post": {
+        "summary": "HTML to Markdown & RAG Chunker",
+        "operationId": "html_to_markdown_rag",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "html": "<html><head><title>Coffee</title></head><body><h1>Coffee Beans Guide</h1><p>Fresh beans and clean water make better coffee at home every single morning for everyone.</p></body></html>",
+                "chunk_chars": 500
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/seo-meta-audit": {
+      "post": {
+        "summary": "SEO Meta Audit from HTML",
+        "operationId": "seo_meta_audit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "html": "<html><head><title>Best Coffee Beans for Home Brewing Guide</title><meta name='description' content='A practical guide to choosing fresh coffee beans for home brewing and better flavor every morning.'></head><body><h1>Coffee</h1></body></html>",
+                "url": "https://example.com/coffee"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/transcript-cleaner-rag": {
+      "post": {
+        "summary": "Transcript Cleaner & RAG Chunker",
+        "operationId": "transcript_cleaner_rag",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "transcript": "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nWelcome to the show.\n\n00:00:04.500 --> 00:00:08.000\nToday we talk about coffee beans.",
+                "chunk_chars": 300
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/phone-validator": {
+      "post": {
+        "summary": "Phone Validator & E.164 Formatter Bulk",
+        "operationId": "phone_validator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "numbers": [
+                  "+55 68 99999-1234",
+                  "+1 (415) 555-0132"
+                ],
+                "default_country_code": "55"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/product-feed-cleaner": {
+      "post": {
+        "summary": "Product Feed Cleaner & Deduplicator",
+        "operationId": "product_feed_cleaner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "products": [
+                  {
+                    "sku": "ABC-1",
+                    "title": "Coffee Beans 500g",
+                    "price": "R$ 49,90",
+                    "currency": "BRL",
+                    "image": "https://example.com/a.jpg",
+                    "url": "https://example.com/p/1",
+                    "availability": "in stock"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/chatclean": {
+      "post": {
+        "summary": "ChatClean API",
+        "operationId": "chatclean",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "content": "31/12/2026, 21:41 - Maria Silva: Oi, tudo bem?\n31/12/2026, 21:42 - João Santos: Tudo!",
+                "source": "auto",
+                "anonymize": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/brazildoc-check": {
+      "post": {
+        "summary": "BrazilDoc Check",
+        "operationId": "brazildoc_check",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "code": "00190500954014481606906809350314337370000000150"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    }
+  }
+}

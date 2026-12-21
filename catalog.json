@@ -1,0 +1,309 @@
+[
+  {
+    "slug": "brazil-id-check",
+    "name": "Brazil ID Check",
+    "module": "brazil_id_check",
+    "source": "dez-banquinhas/01-brazil-id-check/tool.py",
+    "example": {
+      "cpf": "529.982.247-25",
+      "cnpj": "04.252.011/0001-10",
+      "cep": "69900000",
+      "phone": "(68) 99999-1234"
+    },
+    "endpoint": "/tools/brazil-id-check"
+  },
+  {
+    "slug": "ptbr-money-date-parser",
+    "name": "PT-BR Money & Date Parser",
+    "module": "ptbr_money_date_parser",
+    "source": "dez-banquinhas/02-ptbr-money-date-parser/tool.py",
+    "example": {
+      "text": "Pagar R$ 1.234,56 até 03/04/2027, desconto 10,5%"
+    },
+    "endpoint": "/tools/ptbr-money-date-parser"
+  },
+  {
+    "slug": "csv-cleaner",
+    "name": "CSV Cleaner & Schema Profiler",
+    "module": "csv_cleaner",
+    "source": "dez-banquinhas/03-csv-cleaner/tool.py",
+    "example": {
+      "csv": "name;age\n Ana ;30\nAna;30\n\nBob;41"
+    },
+    "endpoint": "/tools/csv-cleaner"
+  },
+  {
+    "slug": "json-repair-flatten",
+    "name": "JSON Repair & Flatten",
+    "module": "json_repair_flatten",
+    "source": "dez-banquinhas/04-json-repair-flatten/tool.py",
+    "example": {
+      "json": "{\"a\":{\"b\":[1,2,]},}"
+    },
+    "endpoint": "/tools/json-repair-flatten"
+  },
+  {
+    "slug": "url-utm-cleaner",
+    "name": "URL & UTM Cleaner",
+    "module": "url_utm_cleaner",
+    "source": "dez-banquinhas/05-url-utm-cleaner/tool.py",
+    "example": {
+      "urls": [
+        "Example.com/a/?utm_source=x&id=2",
+        "https://example.com/a?id=2#top"
+      ]
+    },
+    "endpoint": "/tools/url-utm-cleaner"
+  },
+  {
+    "slug": "email-list-cleaner",
+    "name": "Email List Cleaner",
+    "module": "email_list_cleaner",
+    "source": "dez-banquinhas/06-email-list-cleaner/tool.py",
+    "example": {
+      "emails": [
+        "ANA@Example.com",
+        "ana@example.com",
+        "bad",
+        "x@mailinator.com"
+      ]
+    },
+    "endpoint": "/tools/email-list-cleaner"
+  },
+  {
+    "slug": "brazil-address-parser",
+    "name": "Brazil Address Parser",
+    "module": "brazil_address_parser",
+    "source": "dez-banquinhas/07-brazil-address-parser/tool.py",
+    "example": {
+      "address": "Av. Paulista, 1000, Bela Vista, São Paulo - SP, 01310-100"
+    },
+    "endpoint": "/tools/brazil-address-parser"
+  },
+  {
+    "slug": "brazil-business-days",
+    "name": "Brazil Business Days & Holidays",
+    "module": "brazil_business_days",
+    "source": "dez-banquinhas/08-brazil-business-days/tool.py",
+    "example": {
+      "start": "2026-12-23",
+      "add_business_days": 2
+    },
+    "endpoint": "/tools/brazil-business-days"
+  },
+  {
+    "slug": "pii-redactor",
+    "name": "PII Redactor for Agents",
+    "module": "pii_redactor",
+    "source": "dez-banquinhas/09-pii-redactor/tool.py",
+    "example": {
+      "text": "ana@x.com CPF 529.982.247-25 tel (68) 99999-1234"
+    },
+    "endpoint": "/tools/pii-redactor"
+  },
+  {
+    "slug": "receipt-text-parser",
+    "name": "Receipt Text Parser",
+    "module": "receipt_text_parser",
+    "source": "dez-banquinhas/10-receipt-text-parser/tool.py",
+    "example": {
+      "text": "Café 2 x 15,00\nPão 1 x 8,50\nTOTAL 38,50"
+    },
+    "endpoint": "/tools/receipt-text-parser"
+  },
+  {
+    "slug": "jwt-decoder",
+    "name": "JWT Decoder & Expiry Check",
+    "module": "jwt_decoder",
+    "source": "novas-pedrinhas/jwt-decoder/tool.py",
+    "example": {
+      "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMiLCJleHAiOjk5OTk5OTk5OTl9.sig"
+    },
+    "endpoint": "/tools/jwt-decoder"
+  },
+  {
+    "slug": "cron-explainer",
+    "name": "Cron Expression Explainer",
+    "module": "cron_explainer",
+    "source": "novas-pedrinhas/cron-explainer/tool.py",
+    "example": {
+      "expression": "0 9 * * 1"
+    },
+    "endpoint": "/tools/cron-explainer"
+  },
+  {
+    "slug": "markdown-table",
+    "name": "CSV to Markdown Table Converter",
+    "module": "markdown_table",
+    "source": "novas-pedrinhas/markdown-table-converter/tool.py",
+    "example": {
+      "rows": [
+        {
+          "name": "Ana",
+          "score": 10
+        }
+      ]
+    },
+    "endpoint": "/tools/markdown-table"
+  },
+  {
+    "slug": "color-contrast",
+    "name": "WCAG Color Contrast Checker",
+    "module": "color_contrast",
+    "source": "novas-pedrinhas/color-contrast-checker/tool.py",
+    "example": {
+      "foreground": "#000000",
+      "background": "#ffffff"
+    },
+    "endpoint": "/tools/color-contrast"
+  },
+  {
+    "slug": "text-diff",
+    "name": "Text Diff & Similarity",
+    "module": "text_diff",
+    "source": "novas-pedrinhas/text-diff-similarity/tool.py",
+    "example": {
+      "a": "hello world",
+      "b": "hello there"
+    },
+    "endpoint": "/tools/text-diff"
+  },
+  {
+    "slug": "slug-generator",
+    "name": "Slug & Username Generator",
+    "module": "slug_generator",
+    "source": "novas-pedrinhas/slug-username-generator/tool.py",
+    "example": {
+      "text": "Açaí do Norte!"
+    },
+    "endpoint": "/tools/slug-generator"
+  },
+  {
+    "slug": "unit-converter",
+    "name": "Unit Converter API",
+    "module": "unit_converter",
+    "source": "novas-pedrinhas/unit-converter/tool.py",
+    "example": {
+      "value": 1,
+      "from": "km",
+      "to": "mi"
+    },
+    "endpoint": "/tools/unit-converter"
+  },
+  {
+    "slug": "iban-validator",
+    "name": "IBAN Validator & Parser",
+    "module": "iban_validator",
+    "source": "novas-pedrinhas/iban-validator/tool.py",
+    "example": {
+      "iban": "DE89370400440532013000"
+    },
+    "endpoint": "/tools/iban-validator"
+  },
+  {
+    "slug": "lead-list-cleaner",
+    "name": "Lead List Cleaner & Deduplicator",
+    "module": "lead_list_cleaner",
+    "source": "pedrinhas-alta-demanda/lead-list-cleaner/tool.py",
+    "example": {
+      "leads": [
+        {
+          "name": "Cafe Aroma",
+          "phone": "+55 68 99999-1234",
+          "email": "HELLO@CafeAroma.com",
+          "website": "https://www.cafearoma.com"
+        }
+      ]
+    },
+    "endpoint": "/tools/lead-list-cleaner"
+  },
+  {
+    "slug": "html-to-markdown-rag",
+    "name": "HTML to Markdown & RAG Chunker",
+    "module": "html_to_markdown_rag",
+    "source": "pedrinhas-alta-demanda/html-to-markdown-rag/tool.py",
+    "example": {
+      "html": "<html><head><title>Coffee</title></head><body><h1>Coffee Beans Guide</h1><p>Fresh beans and clean water make better coffee at home every single morning for everyone.</p></body></html>",
+      "chunk_chars": 500
+    },
+    "endpoint": "/tools/html-to-markdown-rag"
+  },
+  {
+    "slug": "seo-meta-audit",
+    "name": "SEO Meta Audit from HTML",
+    "module": "seo_meta_audit",
+    "source": "pedrinhas-alta-demanda/seo-meta-audit/tool.py",
+    "example": {
+      "html": "<html><head><title>Best Coffee Beans for Home Brewing Guide</title><meta name='description' content='A practical guide to choosing fresh coffee beans for home brewing and better flavor every morning.'></head><body><h1>Coffee</h1></body></html>",
+      "url": "https://example.com/coffee"
+    },
+    "endpoint": "/tools/seo-meta-audit"
+  },
+  {
+    "slug": "transcript-cleaner-rag",
+    "name": "Transcript Cleaner & RAG Chunker",
+    "module": "transcript_cleaner_rag",
+    "source": "pedrinhas-alta-demanda/transcript-cleaner-rag/tool.py",
+    "example": {
+      "transcript": "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nWelcome to the show.\n\n00:00:04.500 --> 00:00:08.000\nToday we talk about coffee beans.",
+      "chunk_chars": 300
+    },
+    "endpoint": "/tools/transcript-cleaner-rag"
+  },
+  {
+    "slug": "phone-validator",
+    "name": "Phone Validator & E.164 Formatter Bulk",
+    "module": "phone_validator",
+    "source": "pedrinhas-alta-demanda/phone-validator-formatter/tool.py",
+    "example": {
+      "numbers": [
+        "+55 68 99999-1234",
+        "+1 (415) 555-0132"
+      ],
+      "default_country_code": "55"
+    },
+    "endpoint": "/tools/phone-validator"
+  },
+  {
+    "slug": "product-feed-cleaner",
+    "name": "Product Feed Cleaner & Deduplicator",
+    "module": "product_feed_cleaner",
+    "source": "pedrinhas-alta-demanda/product-feed-cleaner/tool.py",
+    "example": {
+      "products": [
+        {
+          "sku": "ABC-1",
+          "title": "Coffee Beans 500g",
+          "price": "R$ 49,90",
+          "currency": "BRL",
+          "image": "https://example.com/a.jpg",
+          "url": "https://example.com/p/1",
+          "availability": "in stock"
+        }
+      ]
+    },
+    "endpoint": "/tools/product-feed-cleaner"
+  },
+  {
+    "slug": "chatclean",
+    "name": "ChatClean API",
+    "module": "chatclean",
+    "source": "projeto-janeiro/app.py",
+    "example": {
+      "content": "31/12/2026, 21:41 - Maria Silva: Oi, tudo bem?\n31/12/2026, 21:42 - João Santos: Tudo!",
+      "source": "auto",
+      "anonymize": true
+    },
+    "endpoint": "/tools/chatclean"
+  },
+  {
+    "slug": "brazildoc-check",
+    "name": "BrazilDoc Check",
+    "module": "brazildoc_check",
+    "source": "extra-fim-ano-mcpize/documento_br.py",
+    "example": {
+      "code": "00190500954014481606906809350314337370000000150"
+    },
+    "endpoint": "/tools/brazildoc-check"
+  }
+]
