@@ -2,12 +2,12 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Banquinhas Tools API",
-    "version": "1.1.0",
-    "description": "36 small deterministic tools for AI agents and programs. Free BASIC plan on RapidAPI; PRO US$19/month."
+    "version": "1.2.0",
+    "description": "Small deterministic tools for AI agents and programs. Free BASIC plan on RapidAPI; PRO US$19/month."
   },
   "servers": [
     {
-      "url": "https://REPLACE-WITH-RENDER-URL"
+      "url": "https://brazil-data-tools.onrender.com"
     }
   ],
   "paths": {
@@ -1093,6 +1093,92 @@
                     "installments": 6
                   }
                 ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/cartao-digital-pix": {
+      "post": {
+        "summary": "Digital Business Card WhatsApp + Pix BR",
+        "operationId": "cartao_digital_pix",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Cafe Aroma",
+                "phone": "(68) 99999-1234",
+                "pix_key": "loja@exemplo.com.br",
+                "city": "Rio Branco",
+                "amount": 49.9,
+                "instagram": "cafearoma"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/anonimizador-documento-br": {
+      "post": {
+        "summary": "Brazilian Document Anonymizer",
+        "operationId": "anonimizador_documento_br",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "Nome: Maria Silva, CPF 529.982.247-25, tel (68) 99999-1234, maria@exemplo.com, CEP 69900-000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/anonimizador-laudo-ptbr": {
+      "post": {
+        "summary": "PT-BR Exam Report Anonymizer",
+        "operationId": "anonimizador_laudo_ptbr",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "Paciente: Maria Silva\nProntuario: 123456\nCNS: 123 4567 8901 2345\nConclusao: exame dentro da normalidade."
               }
             }
           }

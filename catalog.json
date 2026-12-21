@@ -482,5 +482,43 @@
     },
     "endpoint": "/tools/marketplace-fee-split",
     "why_buyers_pay": "Compute fee, net received, effective fee percent and price-to-net per sale across Pix, card and marketplace channels with editable fee assumptions. Seller agents price products from net, not from gross."
+  },
+  {
+    "slug": "cartao-digital-pix",
+    "name": "Digital Business Card WhatsApp + Pix BR",
+    "module": "cartao_digital_pix",
+    "source": "tudo-a-venda/tools/cartao_digital_pix.py",
+    "example": {
+      "name": "Cafe Aroma",
+      "phone": "(68) 99999-1234",
+      "pix_key": "loja@exemplo.com.br",
+      "city": "Rio Branco",
+      "amount": 49.9,
+      "instagram": "cafearoma"
+    },
+    "endpoint": "/tools/cartao-digital-pix",
+    "why_buyers_pay": "Generate a shareable digital business card for Brazilian small businesses in one call: wa.me link, validated Pix key with copia-e-cola BR Code (CRC16), vCard and ready HTML card. Agencies and commerce agents create cards in bulk without hand-building Pix payloads."
+  },
+  {
+    "slug": "anonimizador-documento-br",
+    "name": "Brazilian Document Anonymizer",
+    "module": "anonimizador_documento_br",
+    "source": "tudo-a-venda/tools/anonimizador_documento_br.py",
+    "example": {
+      "text": "Nome: Maria Silva, CPF 529.982.247-25, tel (68) 99999-1234, maria@exemplo.com, CEP 69900-000"
+    },
+    "endpoint": "/tools/anonimizador-documento-br",
+    "why_buyers_pay": "Remove CPF/CNPJ (checksum-verified), phone, email, CEP, address and labelled names from PT-BR text and structured fields, with consistent tokens and an audit report. LGPD-conscious agents share documents without leaking identifiers; own labelled benchmark: 10/10 identifiers removed, business content preserved."
+  },
+  {
+    "slug": "anonimizador-laudo-ptbr",
+    "name": "PT-BR Exam Report Anonymizer",
+    "module": "anonimizador_laudo_ptbr",
+    "source": "tudo-a-venda/tools/anonimizador_laudo_ptbr.py",
+    "example": {
+      "text": "Paciente: Maria Silva\nProntuario: 123456\nCNS: 123 4567 8901 2345\nConclusao: exame dentro da normalidade."
+    },
+    "endpoint": "/tools/anonimizador-laudo-ptbr",
+    "why_buyers_pay": "Strip patient, prontuario, CNS, CPF, birth date, clinician/CRM and institution from Portuguese exam/report text while keeping clinical content. Health-data agents prepare reports for sharing/AI without identifiers; own labelled benchmark: 10/10 identifiers removed, clinical text preserved. Text only, not DICOM."
   }
 ]
