@@ -305,5 +305,182 @@
       "code": "00190500954014481606906809350314337370000000150"
     },
     "endpoint": "/tools/brazildoc-check"
+  },
+  {
+    "slug": "nfe-xml-parser",
+    "name": "NF-e XML Parser & Totals Checker",
+    "module": "nfe_xml_parser",
+    "source": "tudo-a-venda/tools/nfe_xml_parser.py",
+    "example": {
+      "xml": "<nfeProc><NFe><infNFe Id=\"NFe35261204252011000110550010000001231000001234\"><ide><nNF>123</nNF><serie>1</serie><dhEmi>2026-12-21T10:00:00-03:00</dhEmi></ide><emit><CNPJ>04252011000110</CNPJ><xNome>Empresa Exemplo LTDA</xNome></emit><dest><CPF>52998224725</CPF><xNome>Cliente Exemplo</xNome></dest><det><prod><cProd>A1</cProd><xProd>Cafe 500g</xProd><qCom>2</qCom><vUnCom>25.00</vUnCom><vProd>50.00</vProd></prod></det><total><ICMSTot><vProd>50.00</vProd><vDesc>0.00</vDesc><vFrete>10.00</vFrete><vICMS>9.00</vICMS><vPIS>0.83</vPIS><vCOFINS>3.80</vCOFINS><vNF>60.00</vNF></ICMSTot></total></infNFe></NFe></nfeProc>"
+    },
+    "endpoint": "/tools/nfe-xml-parser",
+    "why_buyers_pay": "Parse Brazilian NF-e/NFC-e XML into structured JSON: issuer, recipient, items, taxes and totals, with chave check-digit and totals arithmetic verified. Accounting and ERP agents pay because a wrong total or chave costs real money and free-form AI guesses at XML."
+  },
+  {
+    "slug": "bank-statement-br",
+    "name": "Brazil Bank Statement CSV Normalizer",
+    "module": "bank_statement_br",
+    "source": "tudo-a-venda/tools/bank_statement_br.py",
+    "example": {
+      "csv": "Data;Descricao;Valor;Saldo\n01/12/2026;PIX RECEBIDO CLIENTE;1.500,00;2.500,00\n02/12/2026;TARIFA PACOTE;-45,90;2.454,10\n03/12/2026;PIX ENVIADO FORNECEDOR;-454,10;2.000,00"
+    },
+    "endpoint": "/tools/bank-statement-br",
+    "why_buyers_pay": "Normalize Brazilian bank statement CSVs (semicolon, dd/mm/yyyy, 1.234,56) into clean JSON transactions with in/out totals, duplicate flags and a balance arithmetic check. Finance agents run this every month on every account."
+  },
+  {
+    "slug": "pix-expense-classifier",
+    "name": "Pix Expense Classifier PT-BR",
+    "module": "pix_expense_classifier",
+    "source": "tudo-a-venda/tools/pix_expense_classifier.py",
+    "example": {
+      "items": [
+        {
+          "description": "PIX IFOOD RESTAURANTE",
+          "amount": -89.9
+        },
+        {
+          "description": "UBER TRIP CENTRO",
+          "amount": -32.5
+        },
+        {
+          "description": "SALARIO EMPRESA XYZ",
+          "amount": 4500
+        }
+      ]
+    },
+    "endpoint": "/tools/pix-expense-classifier",
+    "why_buyers_pay": "Classify Pix/bank descriptions into expense categories with deterministic PT-BR keyword rules and totals per category. Personal-finance and accounting agents need the same answer every time, not a model's mood."
+  },
+  {
+    "slug": "contract-fields-ptbr",
+    "name": "Contract Fields Extractor PT-BR",
+    "module": "contract_fields_ptbr",
+    "source": "tudo-a-venda/tools/contract_fields_ptbr.py",
+    "example": {
+      "text": "CONTRATANTE: Empresa Exemplo LTDA, CNPJ 04.252.011/0001-10. CONTRATADA: Maria Silva, CPF 529.982.247-25. Valor mensal de R$ 3.500,00, vigência de 12 meses a partir de 01/01/2027, multa de 10% por rescisão. Foro da comarca de Rio Branco - AC."
+    },
+    "endpoint": "/tools/contract-fields-ptbr",
+    "why_buyers_pay": "Extract parties, validated CPF/CNPJ, amounts, dates, percentages, term and forum from Portuguese contract text with rules. Legal/ops agents triage contracts in bulk and need check digits verified, not hallucinated."
+  },
+  {
+    "slug": "company-dedup-cnpj",
+    "name": "Company Dedup by CNPJ Root & Branch",
+    "module": "company_dedup_cnpj",
+    "source": "tudo-a-venda/tools/company_dedup_cnpj.py",
+    "example": {
+      "companies": [
+        {
+          "name": "Empresa Exemplo LTDA",
+          "cnpj": "04.252.011/0001-10"
+        },
+        {
+          "name": "Empresa Exemplo Filial",
+          "cnpj": "04.252.011/0002-09"
+        },
+        {
+          "name": "Empresa Exemplo Ltda",
+          "cnpj": "04252011000110"
+        }
+      ]
+    },
+    "endpoint": "/tools/company-dedup-cnpj",
+    "why_buyers_pay": "Deduplicate company lists by CNPJ, group matriz/filial by CNPJ root and flag similar names. CRM and B2B data agents pay to stop mailing the same company three times."
+  },
+  {
+    "slug": "cep-address-batch",
+    "name": "CEP Address Batch Checker BR",
+    "module": "cep_address_batch",
+    "source": "tudo-a-venda/tools/cep_address_batch.py",
+    "example": {
+      "addresses": [
+        "Av. Paulista, 1000, Bela Vista, São Paulo - SP, 01310-100",
+        "Rua Exemplo, 50, Centro, Rio Branco - AC, 69900-000",
+        "Rua Sem CEP, 10, Curitiba - PR"
+      ]
+    },
+    "endpoint": "/tools/cep-address-batch",
+    "why_buyers_pay": "Batch-check Brazilian addresses: CEP format, CEP-range versus UF consistency, missing fields and duplicates before shipping or mailing. E-commerce ops run this on every order file."
+  },
+  {
+    "slug": "pix-key-batch-validator",
+    "name": "Pix Key Batch Validator",
+    "module": "pix_key_batch_validator",
+    "source": "tudo-a-venda/tools/pix_key_batch_validator.py",
+    "example": {
+      "keys": [
+        "529.982.247-25",
+        "04.252.011/0001-10",
+        "loja@exemplo.com.br",
+        "+55 68 99999-1234",
+        "123e4567-e89b-12d3-a456-426614174000",
+        "chave-errada"
+      ]
+    },
+    "endpoint": "/tools/pix-key-batch-validator",
+    "why_buyers_pay": "Validate and classify Pix keys in batch (CPF, CNPJ, email, phone, random EVP) with check digits, normalization, duplicates and privacy flags. Payment agents verify a payout list before money moves."
+  },
+  {
+    "slug": "boleto-barcode-converter",
+    "name": "Boleto Barcode Converter Batch",
+    "module": "boleto_barcode_converter",
+    "source": "tudo-a-venda/tools/boleto_barcode_converter.py",
+    "example": {
+      "codes": [
+        "00190500954014481606906809350314337370000000150"
+      ]
+    },
+    "endpoint": "/tools/boleto-barcode-converter",
+    "why_buyers_pay": "Convert boleto linha digitável to barcode and back in batch, verifying every check digit, bank code and amount. Billing agents feed bank files and labels that each demand a different format."
+  },
+  {
+    "slug": "whatsapp-link-batch",
+    "name": "WhatsApp Link Batch Generator BR",
+    "module": "whatsapp_link_batch",
+    "source": "tudo-a-venda/tools/whatsapp_link_batch.py",
+    "example": {
+      "contacts": [
+        {
+          "name": "Maria Silva",
+          "phone": "(68) 99999-1234"
+        },
+        {
+          "name": "Joao Santos",
+          "phone": "+55 11 98888-7777"
+        }
+      ],
+      "message": "Ola {name}, seu pedido saiu para entrega."
+    },
+    "endpoint": "/tools/whatsapp-link-batch",
+    "why_buyers_pay": "Turn Brazilian contact lists into ready wa.me links with mobile-format validation, personalization and dedup. Sales/support agents generate these daily and a wrong digit means a lost customer."
+  },
+  {
+    "slug": "marketplace-fee-split",
+    "name": "Marketplace Fee & Net Split Calculator",
+    "module": "marketplace_fee_split",
+    "source": "tudo-a-venda/tools/marketplace_fee_split.py",
+    "example": {
+      "sales": [
+        {
+          "id": "A1",
+          "amount": 199.9,
+          "channel": "marketplace",
+          "installments": 3
+        },
+        {
+          "id": "A2",
+          "amount": 89.9,
+          "channel": "pix"
+        },
+        {
+          "id": "A3",
+          "amount": 349.0,
+          "channel": "card",
+          "installments": 6
+        }
+      ]
+    },
+    "endpoint": "/tools/marketplace-fee-split",
+    "why_buyers_pay": "Compute fee, net received, effective fee percent and price-to-net per sale across Pix, card and marketplace channels with editable fee assumptions. Seller agents price products from net, not from gross."
   }
 ]

@@ -1,6 +1,6 @@
 # Banquinhas Tools API — deploy
 
-Single-file, stdlib-only Python service with **26 tools** for AI agents
+Single-file, stdlib-only Python service with **36 tools** for AI agents
 and programs. No dependencies, no database, no stored data.
 
 ## Run
@@ -38,6 +38,16 @@ python3 app.py            # PORT env, default 8000
 - `POST /tools/product-feed-cleaner` — Product Feed Cleaner & Deduplicator
 - `POST /tools/chatclean` — ChatClean API
 - `POST /tools/brazildoc-check` — BrazilDoc Check
+- `POST /tools/nfe-xml-parser` — NF-e XML Parser & Totals Checker
+- `POST /tools/bank-statement-br` — Brazil Bank Statement CSV Normalizer
+- `POST /tools/pix-expense-classifier` — Pix Expense Classifier PT-BR
+- `POST /tools/contract-fields-ptbr` — Contract Fields Extractor PT-BR
+- `POST /tools/company-dedup-cnpj` — Company Dedup by CNPJ Root & Branch
+- `POST /tools/cep-address-batch` — CEP Address Batch Checker BR
+- `POST /tools/pix-key-batch-validator` — Pix Key Batch Validator
+- `POST /tools/boleto-barcode-converter` — Boleto Barcode Converter Batch
+- `POST /tools/whatsapp-link-batch` — WhatsApp Link Batch Generator BR
+- `POST /tools/marketplace-fee-split` — Marketplace Fee & Net Split Calculator
 
 ## Deploy (Render free)
 New Web Service from this folder/repo, plan **Free**,

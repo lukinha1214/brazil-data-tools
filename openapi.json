@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Banquinhas Tools API",
-    "version": "1.0.0",
-    "description": "Small deterministic tools for AI agents and programs. Free BASIC plan on RapidAPI; PRO US$19/month."
+    "version": "1.1.0",
+    "description": "36 small deterministic tools for AI agents and programs. Free BASIC plan on RapidAPI; PRO US$19/month."
   },
   "servers": [
     {
@@ -756,6 +756,343 @@
               },
               "example": {
                 "code": "00190500954014481606906809350314337370000000150"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/nfe-xml-parser": {
+      "post": {
+        "summary": "NF-e XML Parser & Totals Checker",
+        "operationId": "nfe_xml_parser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "xml": "<nfeProc><NFe><infNFe Id=\"NFe35261204252011000110550010000001231000001234\"><ide><nNF>123</nNF><serie>1</serie><dhEmi>2026-12-21T10:00:00-03:00</dhEmi></ide><emit><CNPJ>04252011000110</CNPJ><xNome>Empresa Exemplo LTDA</xNome></emit><dest><CPF>52998224725</CPF><xNome>Cliente Exemplo</xNome></dest><det><prod><cProd>A1</cProd><xProd>Cafe 500g</xProd><qCom>2</qCom><vUnCom>25.00</vUnCom><vProd>50.00</vProd></prod></det><total><ICMSTot><vProd>50.00</vProd><vDesc>0.00</vDesc><vFrete>10.00</vFrete><vICMS>9.00</vICMS><vPIS>0.83</vPIS><vCOFINS>3.80</vCOFINS><vNF>60.00</vNF></ICMSTot></total></infNFe></NFe></nfeProc>"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/bank-statement-br": {
+      "post": {
+        "summary": "Brazil Bank Statement CSV Normalizer",
+        "operationId": "bank_statement_br",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "csv": "Data;Descricao;Valor;Saldo\n01/12/2026;PIX RECEBIDO CLIENTE;1.500,00;2.500,00\n02/12/2026;TARIFA PACOTE;-45,90;2.454,10\n03/12/2026;PIX ENVIADO FORNECEDOR;-454,10;2.000,00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/pix-expense-classifier": {
+      "post": {
+        "summary": "Pix Expense Classifier PT-BR",
+        "operationId": "pix_expense_classifier",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "items": [
+                  {
+                    "description": "PIX IFOOD RESTAURANTE",
+                    "amount": -89.9
+                  },
+                  {
+                    "description": "UBER TRIP CENTRO",
+                    "amount": -32.5
+                  },
+                  {
+                    "description": "SALARIO EMPRESA XYZ",
+                    "amount": 4500
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/contract-fields-ptbr": {
+      "post": {
+        "summary": "Contract Fields Extractor PT-BR",
+        "operationId": "contract_fields_ptbr",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "CONTRATANTE: Empresa Exemplo LTDA, CNPJ 04.252.011/0001-10. CONTRATADA: Maria Silva, CPF 529.982.247-25. Valor mensal de R$ 3.500,00, vigência de 12 meses a partir de 01/01/2027, multa de 10% por rescisão. Foro da comarca de Rio Branco - AC."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/company-dedup-cnpj": {
+      "post": {
+        "summary": "Company Dedup by CNPJ Root & Branch",
+        "operationId": "company_dedup_cnpj",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "companies": [
+                  {
+                    "name": "Empresa Exemplo LTDA",
+                    "cnpj": "04.252.011/0001-10"
+                  },
+                  {
+                    "name": "Empresa Exemplo Filial",
+                    "cnpj": "04.252.011/0002-09"
+                  },
+                  {
+                    "name": "Empresa Exemplo Ltda",
+                    "cnpj": "04252011000110"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/cep-address-batch": {
+      "post": {
+        "summary": "CEP Address Batch Checker BR",
+        "operationId": "cep_address_batch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "addresses": [
+                  "Av. Paulista, 1000, Bela Vista, São Paulo - SP, 01310-100",
+                  "Rua Exemplo, 50, Centro, Rio Branco - AC, 69900-000",
+                  "Rua Sem CEP, 10, Curitiba - PR"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/pix-key-batch-validator": {
+      "post": {
+        "summary": "Pix Key Batch Validator",
+        "operationId": "pix_key_batch_validator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "keys": [
+                  "529.982.247-25",
+                  "04.252.011/0001-10",
+                  "loja@exemplo.com.br",
+                  "+55 68 99999-1234",
+                  "123e4567-e89b-12d3-a456-426614174000",
+                  "chave-errada"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/boleto-barcode-converter": {
+      "post": {
+        "summary": "Boleto Barcode Converter Batch",
+        "operationId": "boleto_barcode_converter",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "codes": [
+                  "00190500954014481606906809350314337370000000150"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/whatsapp-link-batch": {
+      "post": {
+        "summary": "WhatsApp Link Batch Generator BR",
+        "operationId": "whatsapp_link_batch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "contacts": [
+                  {
+                    "name": "Maria Silva",
+                    "phone": "(68) 99999-1234"
+                  },
+                  {
+                    "name": "Joao Santos",
+                    "phone": "+55 11 98888-7777"
+                  }
+                ],
+                "message": "Ola {name}, seu pedido saiu para entrega."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/marketplace-fee-split": {
+      "post": {
+        "summary": "Marketplace Fee & Net Split Calculator",
+        "operationId": "marketplace_fee_split",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "sales": [
+                  {
+                    "id": "A1",
+                    "amount": 199.9,
+                    "channel": "marketplace",
+                    "installments": 3
+                  },
+                  {
+                    "id": "A2",
+                    "amount": 89.9,
+                    "channel": "pix"
+                  },
+                  {
+                    "id": "A3",
+                    "amount": 349.0,
+                    "channel": "card",
+                    "installments": 6
+                  }
+                ]
               }
             }
           }
