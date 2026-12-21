@@ -2142,7 +2142,13 @@ def run_tool(slug, payload):
 
 def openapi_doc():
     paths = {"/health": {"get": {"summary": "Health check",
-                                  "responses": {"200": {"description": "OK"}}}}}
+                                  "responses": {"200": {"description": "OK"}}}},
+             "/mcp": {"post": {"summary": "MCP streamable HTTP (JSON-RPC, 6 tools)",
+                               "operationId": "mcp",
+                               "requestBody": {"required": True, "content": {
+                                   "application/json": {"schema": {"type": "object"}}}},
+                               "responses": {"200": {"description": "JSON-RPC response"},
+                                             "202": {"description": "Notification accepted"}}}}}
     for c in CATALOG:
         paths[c["endpoint"]] = {"post": {
             "summary": c["name"], "operationId": c["slug"].replace("-", "_"),
@@ -2168,8 +2174,217 @@ def index_html():
 <p>{len(CATALOG)} small deterministic tools for AI agents and programs.
 Free BASIC plan (US$0, no card) and PRO US$19/month on RapidAPI.</p>
 <ul>{rows}</ul>
-<p><a href="/health">/health</a> · <a href="/openapi.json">/openapi.json</a></p>
+<p>MCP streamable HTTP: POST /mcp (6 tools) · <a href="/health">/health</a> · <a href="/openapi.json">/openapi.json</a></p>
 </body></html>"""
+
+
+
+# --- MCP streamable HTTP handler (from mcp-banquinhas/server.py) ---
+# Exposes 6 paid-pain tools over JSON-RPC at POST /mcp, reusing run_tool.
+MCP_SERVER_NAME = "brazil-data-tools"
+MCP_SERVER_VERSION = "1.0.0"
+MCP_PROTOCOL_VERSIONS = ("2025-03-26", "2024-11-05")
+MCP_TOOLS = [
+    {
+        "name": "lead-list-cleaner",
+        "title": "Lead List Cleaner & Deduplicator",
+        "description": (
+            "Clean and deduplicate a lead/company list for CRM or outreach: "
+            "normalize name, phone (E.164), email and website domain, drop "
+            "duplicates, flag missing fields with a completeness score. "
+            "Use after scraping Google Maps/Instagram/LinkedIn lists."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "leads": {
+                    "type": "array",
+                    "description": "Lead rows to clean.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {"type": "string"},
+                            "phone": {"type": "string"},
+                            "email": {"type": "string"},
+                            "website": {"type": "string"},
+                            "rating": {"type": "string"},
+                            "reviews": {"type": "string"},
+                            "address": {"type": "string"},
+                            "category": {"type": "string"},
+                        },
+                    },
+                }
+            },
+            "required": ["leads"],
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "transcript-cleaner-rag",
+        "title": "Transcript Cleaner & RAG Chunker",
+        "description": (
+            "Clean a YouTube/podcast transcript (SRT, VTT or plain text): "
+            "strip timestamps and speaker noise, join lines into readable "
+            "text and split into RAG-ready chunks. Use before embedding "
+            "captions into a vector store."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "transcript": {"type": "string", "description": "SRT/VTT/plain transcript text."},
+                "chunk_chars": {"type": "integer", "description": "Target chunk size in characters.", "default": 1000},
+            },
+            "required": ["transcript"],
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "html-to-markdown-rag",
+        "title": "HTML to Markdown & RAG Chunker",
+        "description": (
+            "Convert a web page HTML into clean Markdown (title, headings, "
+            "paragraphs, links) and split it into RAG-ready chunks. Use "
+            "after crawling a site, before embedding page content."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "html": {"type": "string", "description": "Raw HTML of the page."},
+                "chunk_chars": {"type": "integer", "description": "Target chunk size in characters.", "default": 1000},
+            },
+            "required": ["html"],
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "nfe-xml-parser",
+        "title": "NF-e XML Parser & Totals Checker",
+        "description": (
+            "Parse Brazilian NF-e/NFC-e invoice XML into structured JSON: "
+            "issuer, recipient, items, taxes and totals, verifying the "
+            "44-digit chave check digit and totals arithmetic. Accounting "
+            "and ERP agents use it on every invoice; format/arithmetic "
+            "check only, does not query SEFAZ."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "xml": {"type": "string", "description": "NF-e/NFC-e XML content (nfeProc or NFe)."}
+            },
+            "required": ["xml"],
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "pix-key-batch-validator",
+        "title": "Pix Key Batch Validator",
+        "description": (
+            "Validate and classify Pix keys in batch (CPF, CNPJ, email, "
+            "phone, random EVP UUID) with check digits, normalization, "
+            "duplicate detection and privacy flags. Verify a payout list "
+            "before money moves; format/checksum only, does not query BCB."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "keys": {
+                    "type": "array",
+                    "description": "Pix keys to validate.",
+                    "items": {"type": "string"},
+                }
+            },
+            "required": ["keys"],
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+    {
+        "name": "anonimizador-documento-br",
+        "title": "Brazilian Document Anonymizer",
+        "description": (
+            "Remove CPF/CNPJ (checksum-verified), phone, email, CEP, "
+            "address and labelled names from PT-BR text and structured "
+            "fields, with consistent tokens like [CPF_1] and an audit "
+            "report of what was removed. LGPD-conscious agents share "
+            "documents without leaking identifiers. Names are removed "
+            "only when labelled or listed in known_names."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {"type": "string", "description": "PT-BR text to anonymize."},
+                "fields": {"type": "object", "description": "Structured fields to anonymize."},
+                "known_names": {
+                    "type": "array",
+                    "description": "Exact names to also remove.",
+                    "items": {"type": "string"},
+                },
+            },
+        },
+        "annotations": {"readOnlyHint": True, "destructiveHint": False},
+    },
+]
+_MCP_BY_NAME = {t["name"]: t for t in MCP_TOOLS}
+
+
+def mcp_public_tools():
+    return [dict(t) for t in MCP_TOOLS]
+
+
+def mcp_call_tool(name, arguments):
+    if name not in _MCP_BY_NAME:
+        raise ValueError(f"unknown tool: {name}")
+    if not isinstance(arguments, dict):
+        raise ValueError("arguments must be an object")
+    return run_tool(name, arguments)
+
+
+def _mcp_error(msg_id, code, text):
+    return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": text}}
+
+
+def mcp_handle(message):
+    """Handle one MCP JSON-RPC message; return response dict or None (notification)."""
+    if not isinstance(message, dict):
+        return _mcp_error(None, -32600, "Invalid Request")
+    method = message.get("method")
+    msg_id = message.get("id")
+    params = message.get("params") or {}
+    if msg_id is None:
+        return None
+    try:
+        if method == "initialize":
+            requested = params.get("protocolVersion")
+            version = requested if requested in MCP_PROTOCOL_VERSIONS else MCP_PROTOCOL_VERSIONS[0]
+            result = {
+                "protocolVersion": version,
+                "capabilities": {"tools": {"listChanged": False}},
+                "serverInfo": {"name": MCP_SERVER_NAME, "version": MCP_SERVER_VERSION},
+                "instructions": (
+                    "Deterministic Brazil/agent data tools. No network, no storage. "
+                    "Validation is format/checksum/arithmetic only."
+                ),
+            }
+        elif method == "ping":
+            result = {}
+        elif method == "tools/list":
+            result = {"tools": mcp_public_tools()}
+        elif method == "tools/call":
+            try:
+                output = mcp_call_tool(params.get("name"), params.get("arguments") or {})
+                result = {
+                    "content": [{"type": "text",
+                                 "text": json.dumps(output, ensure_ascii=False, default=str)}],
+                    "structuredContent": output,
+                    "isError": False,
+                }
+            except Exception as exc:
+                result = {"content": [{"type": "text", "text": f"Error: {exc}"}],
+                          "isError": True}
+        else:
+            return _mcp_error(msg_id, -32601, f"Method not found: {method}")
+    except Exception as exc:
+        return _mcp_error(msg_id, -32603, f"Internal error: {exc}")
+    return {"jsonrpc": "2.0", "id": msg_id, "result": result}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -2185,7 +2400,9 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/health":
             self._send(200, json.dumps({"ok": True, "service": "banquinhas-tools",
-                                         "tools": len(CATALOG)}))
+                                         "tools": len(CATALOG),
+                                         "mcp_tools": len(MCP_TOOLS),
+                                         "mcp_endpoint": "/mcp"}))
         elif path == "/openapi.json":
             self._send(200, json.dumps(openapi_doc(), ensure_ascii=False))
         elif path == "/catalog.json":
@@ -2200,10 +2417,20 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, json.dumps({"ok": False, "error": "not found"}))
 
     def do_POST(self):
-        slug = urlparse(self.path).path.removeprefix("/tools/").strip("/")
+        path = urlparse(self.path).path
         length = int(self.headers.get("Content-Length") or 0)
         if length > MAX_BODY:
             return self._send(413, json.dumps({"ok": False, "error": "body too large"}))
+        if path.rstrip("/") == "/mcp":
+            try:
+                message = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError:
+                return self._send(400, json.dumps(_mcp_error(None, -32700, "Parse error")))
+            response = mcp_handle(message)
+            if response is None:  # notification accepted
+                return self._send(202, b"")
+            return self._send(200, json.dumps(response, ensure_ascii=False, default=str))
+        slug = path.removeprefix("/tools/").strip("/")
         try:
             payload = json.loads(self.rfile.read(length) or b"{}")
             result = run_tool(slug, payload)

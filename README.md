@@ -1,6 +1,6 @@
 # Banquinhas Tools API — deploy
 
-Single-file, stdlib-only Python service with **36 tools** for AI agents
+Single-file, stdlib-only Python service with **39 tools** for AI agents
 and programs. No dependencies, no database, no stored data.
 
 ## Run
@@ -10,6 +10,7 @@ python3 app.py            # PORT env, default 8000
 - `GET /health` · `GET /` index · `GET /tools`
 - `GET /openapi.json` · `GET /catalog.json` (example payload per tool)
 - `POST /tools/<slug>` with JSON body
+- `POST /mcp` — MCP streamable HTTP (JSON-RPC: initialize, ping, tools/list, tools/call) exposing 6 paid-pain tools: lead-list-cleaner, transcript-cleaner-rag, html-to-markdown-rag, nfe-xml-parser, pix-key-batch-validator, anonimizador-documento-br
 
 ## Tools
 - `POST /tools/brazil-id-check` — Brazil ID Check

@@ -21,6 +21,30 @@
         }
       }
     },
+    "/mcp": {
+      "post": {
+        "summary": "MCP streamable HTTP (JSON-RPC, 6 tools)",
+        "operationId": "mcp",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
     "/tools/brazil-id-check": {
       "post": {
         "summary": "Brazil ID Check",
