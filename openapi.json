@@ -1217,6 +1217,91 @@
           }
         }
       }
+    },
+    "/tools/nfe-reforma-ibs-cbs-auditor": {
+      "post": {
+        "summary": "NF-e Tax Reform IBS/CBS Auditor API Brazil",
+        "operationId": "nfe_reforma_ibs_cbs_auditor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "xmls": [
+                  "<nfeProc><NFe><infNFe Id=\"NFe35261204252011000110550010000001231000001234\"><ide><nNF>123</nNF></ide><emit><CNPJ>04252011000110</CNPJ></emit><det><prod><cProd>A1</cProd><xProd>Cafe 500g</xProd><NCM>09012100</NCM><vProd>100.00</vProd></prod><imposto><IBSCBS><CST>000</CST><cClassTrib>000001</cClassTrib><gIBSCBS><vBC>100.00</vBC><pIBSUF>0.10</pIBSUF><pIBSMun>0.00</pIBSMun><vIBS>0.10</vIBS><pCBS>0.90</pCBS><vCBS>0.90</vCBS></gIBSCBS></IBSCBS></imposto></det><total><IBSCBSTot><vIBS>0.10</vIBS><vCBS>0.90</vCBS></IBSCBSTot></total></infNFe></NFe></nfeProc>",
+                  "<nfeProc><NFe><infNFe Id=\"NFe35261204252011000110550010000001231000001234\"><ide><nNF>123</nNF></ide><emit><CNPJ>04252011000110</CNPJ></emit><det><prod><cProd>A1</cProd><xProd>Cafe 500g</xProd><NCM>09012100</NCM><vProd>100.00</vProd></prod><imposto><IBSCBS><CST>000</CST><cClassTrib></cClassTrib><gIBSCBS><vBC>100.00</vBC><pIBSUF>0.10</pIBSUF><pIBSMun>0.00</pIBSMun><vIBS>0.10</vIBS><pCBS>0.90</pCBS><vCBS>0.50</vCBS></gIBSCBS></IBSCBS></imposto></det><total><IBSCBSTot><vIBS>0.10</vIBS><vCBS>0.90</vCBS></IBSCBSTot></total></infNFe></NFe></nfeProc>"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/marketplace-payout-reconciler-br": {
+      "post": {
+        "summary": "Marketplace Payout Reconciler API Brazil",
+        "operationId": "marketplace_payout_reconciler_br",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "csv": "Pedido;Valor da venda;Comissao;Frete;Desconto;Repasse recebido\nA1;200,00;28,00;15,00;0,00;157,00\nA2;100,00;14,00;10,00;0,00;66,00\nA3;50,00;7,00;0,00;0,00;"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
+    },
+    "/tools/bank-reconciliation-br": {
+      "post": {
+        "summary": "Bank Reconciliation API Brazil — Pix, Boleto & NF-e",
+        "operationId": "bank_reconciliation_br",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "statement_csv": "Data;Descricao;Valor\n02/12/2026;PIX RECEBIDO txidABC123456789012345;1.500,00\n03/12/2026;BOLETO PAGO CLIENTE;800,00\n03/12/2026;BOLETO PAGO CLIENTE;800,00\n04/12/2026;TARIFA;-45,90",
+                "receivables_csv": "Data;Cliente;Valor;Referencia\n01/12/2026;Cliente A;1.500,00;txidABC123456789012345\n02/12/2026;Cliente B;800,00;PED-2\n02/12/2026;Cliente C;300,00;PED-3"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result JSON"
+          },
+          "400": {
+            "description": "Bad input"
+          }
+        }
+      }
     }
   }
 }

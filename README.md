@@ -1,6 +1,6 @@
 # Banquinhas Tools API — deploy
 
-Single-file, stdlib-only Python service with **39 tools** for AI agents
+Single-file, stdlib-only Python service with **42 tools** for AI agents
 and programs. No dependencies, no database, no stored data.
 
 ## Run
