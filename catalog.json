@@ -501,14 +501,14 @@
   },
   {
     "slug": "anonimizador-documento-br",
-    "name": "Brazilian Document Anonymizer",
+    "name": "Brazil Document Anonymizer LGPD",
     "module": "anonimizador_documento_br",
     "source": "tudo-a-venda/tools/anonimizador_documento_br.py",
     "example": {
-      "text": "Nome: Maria Silva, CPF 529.982.247-25, tel (68) 99999-1234, maria@exemplo.com, CEP 69900-000"
+      "text": "Nome: Maria Silva, CPF 529.982.247-25, Banco: Itau, Agencia: 1234, Conta: 56789-0, Pix: maria@exemplo.com, tel (68) 99999-1234, CEP 69900-000, valor R$ 1.500,00"
     },
     "endpoint": "/tools/anonimizador-documento-br",
-    "why_buyers_pay": "Remove CPF/CNPJ (checksum-verified), phone, email, CEP, address and labelled names from PT-BR text and structured fields, with consistent tokens and an audit report. LGPD-conscious agents share documents without leaking identifiers; own labelled benchmark: 10/10 identifiers removed, business content preserved."
+    "why_buyers_pay": "Stop leaking Brazilian identifiers into LLMs, tickets and shared documents. One deterministic call removes checksum-verified CPF/CNPJ, labelled names, bank/agency/account/Pix, phone, email, CEP, address, RG/CNH and birth date from PT-BR text or structured fields, keeps amounts and business content, and returns consistent tokens plus an audit count. Own synthetic labelled benchmark: 16/16 identifiers removed, 9/9 business-content checks preserved. Honest limit: unlabelled free-text names may remain, so pass known_names or review high-risk documents."
   },
   {
     "slug": "anonimizador-laudo-ptbr",

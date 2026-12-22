@@ -15,7 +15,7 @@ MAX_BODY = 5 * 1024 * 1024
 
 CATALOG = [{'slug': 'brazil-id-check', 'name': 'Brazil ID Check', 'example': {'cpf': '529.982.247-25', 'cnpj': '04.252.011/0001-10', 'cep': '69900000', 'phone': '(68) 99999-1234'}, 'endpoint': '/tools/brazil-id-check'}, {'slug': 'ptbr-money-date-parser', 'name': 'PT-BR Money & Date Parser', 'example': {'text': 'Pagar R$ 1.234,56 até 03/04/2027, desconto 10,5%'}, 'endpoint': '/tools/ptbr-money-date-parser'}, {'slug': 'csv-cleaner', 'name': 'CSV Cleaner & Schema Profiler', 'example': {'csv': 'name;age\n Ana ;30\nAna;30\n\nBob;41'}, 'endpoint': '/tools/csv-cleaner'}, {'slug': 'json-repair-flatten', 'name': 'JSON Repair & Flatten', 'example': {'json': '{"a":{"b":[1,2,]},}'}, 'endpoint': '/tools/json-repair-flatten'}, {'slug': 'url-utm-cleaner', 'name': 'URL & UTM Cleaner', 'example': {'urls': ['Example.com/a/?utm_source=x&id=2', 'https://example.com/a?id=2#top']}, 'endpoint': '/tools/url-utm-cleaner'}, {'slug': 'email-list-cleaner', 'name': 'Email List Cleaner', 'example': {'emails': ['ANA@Example.com', 'ana@example.com', 'bad', 'x@mailinator.com']}, 'endpoint': '/tools/email-list-cleaner'}, {'slug': 'brazil-address-parser', 'name': 'Brazil Address Parser', 'example': {'address': 'Av. Paulista, 1000, Bela Vista, São Paulo - SP, 01310-100'}, 'endpoint': '/tools/brazil-address-parser'}, {'slug': 'brazil-business-days', 'name': 'Brazil Business Days & Holidays', 'example': {'start': '2026-12-23', 'add_business_days': 2}, 'endpoint': '/tools/brazil-business-days'}, {'slug': 'pii-redactor', 'name': 'PII Redactor for Agents', 'example': {'text': 'ana@x.com CPF 529.982.247-25 tel (68) 99999-1234'}, 'endpoint': '/tools/pii-redactor'}, {'slug': 'receipt-text-parser', 'name': 'Receipt Text Parser', 'example': {'text': 'Café 2 x 15,00\nPão 1 x 8,50\nTOTAL 38,50'}, 'endpoint': '/tools/receipt-text-parser'}, {'slug': 'jwt-decoder', 'name': 'JWT Decoder & Expiry Check', 'example': {'token': 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMiLCJleHAiOjk5OTk5OTk5OTl9.sig'}, 'endpoint': '/tools/jwt-decoder'}, {'slug': 'cron-explainer', 'name': 'Cron Expression Explainer', 'example': {'expression': '0 9 * * 1'}, 'endpoint': '/tools/cron-explainer'}, {'slug': 'markdown-table', 'name': 'CSV to Markdown Table Converter', 'example': {'rows': [{'name': 'Ana', 'score': 10}]}, 'endpoint': '/tools/markdown-table'}, {'slug': 'color-contrast', 'name': 'WCAG Color Contrast Checker', 'example': {'foreground': '#000000', 'background': '#ffffff'}, 'endpoint': '/tools/color-contrast'}, {'slug': 'text-diff', 'name': 'Text Diff & Similarity', 'example': {'a': 'hello world', 'b': 'hello there'}, 'endpoint': '/tools/text-diff'}, {'slug': 'slug-generator', 'name': 'Slug & Username Generator', 'example': {'text': 'Açaí do Norte!'}, 'endpoint': '/tools/slug-generator'}, {'slug': 'unit-converter', 'name': 'Unit Converter API', 'example': {'value': 1, 'from': 'km', 'to': 'mi'}, 'endpoint': '/tools/unit-converter'}, {'slug': 'iban-validator', 'name': 'IBAN Validator & Parser', 'example': {'iban': 'DE89370400440532013000'}, 'endpoint': '/tools/iban-validator'}, {'slug': 'lead-list-cleaner', 'name': 'Lead List Cleaner & Deduplicator', 'example': {'leads': [{'name': 'Cafe Aroma', 'phone': '+55 68 99999-1234', 'email': 'HELLO@CafeAroma.com', 'website': 'https://www.cafearoma.com'}]}, 'endpoint': '/tools/lead-list-cleaner'}, {'slug': 'html-to-markdown-rag', 'name': 'HTML to Markdown & RAG Chunker', 'example': {'html': '<html><head><title>Coffee</title></head><body><h1>Coffee Beans Guide</h1><p>Fresh beans and clean water make better coffee at home every single morning for everyone.</p></body></html>', 'chunk_chars': 500}, 'endpoint': '/tools/html-to-markdown-rag'}, {'slug': 'seo-meta-audit', 'name': 'SEO Meta Audit from HTML', 'example': {'html': "<html><head><title>Best Coffee Beans for Home Brewing Guide</title><meta name='description' content='A practical guide to choosing fresh coffee beans for home brewing and better flavor every morning.'></head><body><h1>Coffee</h1></body></html>", 'url': 'https://example.com/coffee'}, 'endpoint': '/tools/seo-meta-audit'}, {'slug': 'transcript-cleaner-rag', 'name': 'Transcript Cleaner & RAG Chunker', 'example': {'transcript': 'WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nWelcome to the show.\n\n00:00:04.500 --> 00:00:08.000\nToday we talk about coffee beans.', 'chunk_chars': 300}, 'endpoint': '/tools/transcript-cleaner-rag'}, {'slug': 'phone-validator', 'name': 'Phone Validator & E.164 Formatter Bulk', 'example': {'numbers': ['+55 68 99999-1234', '+1 (415) 555-0132'], 'default_country_code': '55'}, 'endpoint': '/tools/phone-validator'}, {'slug': 'product-feed-cleaner', 'name': 'Product Feed Cleaner & Deduplicator', 'example': {'products': [{'sku': 'ABC-1', 'title': 'Coffee Beans 500g', 'price': 'R$ 49,90', 'currency': 'BRL', 'image': 'https://example.com/a.jpg', 'url': 'https://example.com/p/1', 'availability': 'in stock'}]}, 'endpoint': '/tools/product-feed-cleaner'}, {'slug': 'chatclean', 'name': 'ChatClean API', 'example': {'content': '31/12/2026, 21:41 - Maria Silva: Oi, tudo bem?\n31/12/2026, 21:42 - João Santos: Tudo!', 'source': 'auto', 'anonymize': True}, 'endpoint': '/tools/chatclean'}, {'slug': 'brazildoc-check', 'name': 'BrazilDoc Check', 'example': {'code': '00190500954014481606906809350314337370000000150'}, 'endpoint': '/tools/brazildoc-check'}, {'slug': 'nfe-xml-parser', 'name': 'NF-e XML Parser & Totals Checker', 'example': {'xml': '<nfeProc><NFe><infNFe Id="NFe35261204252011000110550010000001231000001234"><ide><nNF>123</nNF><serie>1</serie><dhEmi>2026-12-21T10:00:00-03:00</dhEmi></ide><emit><CNPJ>04252011000110</CNPJ><xNome>Empresa Exemplo LTDA</xNome></emit><dest><CPF>52998224725</CPF><xNome>Cliente Exemplo</xNome></dest><det><prod><cProd>A1</cProd><xProd>Cafe 500g</xProd><qCom>2</qCom><vUnCom>25.00</vUnCom><vProd>50.00</vProd></prod></det><total><ICMSTot><vProd>50.00</vProd><vDesc>0.00</vDesc><vFrete>10.00</vFrete><vICMS>9.00</vICMS><vPIS>0.83</vPIS><vCOFINS>3.80</vCOFINS><vNF>60.00</vNF></ICMSTot></total></infNFe></NFe></nfeProc>'}, 'endpoint': '/tools/nfe-xml-parser'}, {'slug': 'bank-statement-br', 'name': 'Brazil Bank Statement CSV Normalizer', 'example': {'csv': 'Data;Descricao;Valor;Saldo\n01/12/2026;PIX RECEBIDO CLIENTE;1.500,00;2.500,00\n02/12/2026;TARIFA PACOTE;-45,90;2.454,10\n03/12/2026;PIX ENVIADO FORNECEDOR;-454,10;2.000,00'}, 'endpoint': '/tools/bank-statement-br'}, {'slug': 'pix-expense-classifier', 'name': 'Pix Expense Classifier PT-BR', 'example': {'items': [{'description': 'PIX IFOOD RESTAURANTE', 'amount': -89.9}, {'description': 'UBER TRIP CENTRO', 'amount': -32.5}, {'description': 'SALARIO EMPRESA XYZ', 'amount': 4500}]}, 'endpoint': '/tools/pix-expense-classifier'}, {'slug': 'contract-fields-ptbr', 'name': 'Contract Fields Extractor PT-BR', 'example': {'text': 'CONTRATANTE: Empresa Exemplo LTDA, CNPJ 04.252.011/0001-10. CONTRATADA: Maria Silva, CPF 529.982.247-25. Valor mensal de R$ 3.500,00, vigência de 12 meses a partir de 01/01/2027, multa de 10% por rescisão. Foro da comarca de Rio Branco - AC.'}, 'endpoint': '/tools/contract-fields-ptbr'}, {'slug': 'company-dedup-cnpj', 'name': 'Company Dedup by CNPJ Root & Branch', 'example': {'companies': [{'name': 'Empresa Exemplo LTDA', 'cnpj': '04.252.011/0001-10'}, {'name': 'Empresa Exemplo Filial', 'cnpj': '04.252.011/0002-09'}, {'name': 'Empresa Exemplo Ltda', 'cnpj': '04252011000110'}]}, 'endpoint': '/tools/company-dedup-cnpj'}, {'slug': 'cep-address-batch', 'name': 'CEP Address Batch Checker BR', 'example': {'addresses': ['Av. Paulista, 1000, Bela Vista, São Paulo - SP, 01310-100', 'Rua Exemplo, 50, Centro, Rio Branco - AC, 69900-000', 'Rua Sem CEP, 10, Curitiba - PR']}, 'endpoint': '/tools/cep-address-batch'}, {'slug': 'pix-key-batch-validator', 'name': 'Pix Key Batch Validator', 'example': {'keys': ['529.982.247-25', '04.252.011/0001-10', 'loja@exemplo.com.br', '+55 68 99999-1234', '123e4567-e89b-12d3-a456-426614174000', 'chave-errada']}, 'endpoint': '/tools/pix-key-batch-validator'}, {'slug': 'boleto-barcode-converter', 'name': 'Boleto Barcode Converter Batch', 'example': {'codes': ['00190500954014481606906809350314337370000000150']}, 'endpoint': '/tools/boleto-barcode-converter'}, {'slug': 'whatsapp-link-batch', 'name': 'WhatsApp Link Batch Generator BR', 'example': {'contacts': [{'name': 'Maria Silva', 'phone': '(68) 99999-1234'}, {'name': 'Joao Santos', 'phone': '+55 11 98888-7777'}], 'message': 'Ola {name}, seu pedido saiu para entrega.'}, 'endpoint': '/tools/whatsapp-link-batch'}, {'slug': 'marketplace-fee-split', 'name': 'Marketplace Fee & Net Split Calculator', 'example': {'sales': [{'id': 'A1', 'amount': 199.9, 'channel': 'marketplace', 'installments': 3}, {'id': 'A2', 'amount': 89.9, 'channel': 'pix'}, {'id': 'A3', 'amount': 349.0, 'channel': 'card', 'installments': 6}]}, 'endpoint': '/tools/marketplace-fee-split'}]
 
-CATALOG += [{'slug': 'cartao-digital-pix', 'name': 'Digital Business Card WhatsApp + Pix BR', 'example': {'name': 'Cafe Aroma', 'phone': '(68) 99999-1234', 'pix_key': 'loja@exemplo.com.br', 'city': 'Rio Branco', 'amount': 49.9, 'instagram': 'cafearoma'}, 'endpoint': '/tools/cartao-digital-pix'}, {'slug': 'anonimizador-documento-br', 'name': 'Brazilian Document Anonymizer', 'example': {'text': 'Nome: Maria Silva, CPF 529.982.247-25, tel (68) 99999-1234, maria@exemplo.com, CEP 69900-000'}, 'endpoint': '/tools/anonimizador-documento-br'}, {'slug': 'anonimizador-laudo-ptbr', 'name': 'PT-BR Exam Report Anonymizer', 'example': {'text': 'Paciente: Maria Silva\nProntuario: 123456\nCNS: 123 4567 8901 2345\nConclusao: exame dentro da normalidade.'}, 'endpoint': '/tools/anonimizador-laudo-ptbr'}]
+CATALOG += [{'slug': 'cartao-digital-pix', 'name': 'Digital Business Card WhatsApp + Pix BR', 'example': {'name': 'Cafe Aroma', 'phone': '(68) 99999-1234', 'pix_key': 'loja@exemplo.com.br', 'city': 'Rio Branco', 'amount': 49.9, 'instagram': 'cafearoma'}, 'endpoint': '/tools/cartao-digital-pix'}, {'slug': 'anonimizador-documento-br', 'name': 'Brazil Document Anonymizer LGPD', 'example': {'text': 'Nome: Maria Silva, CPF 529.982.247-25, Banco: Itau, Agencia: 1234, Conta: 56789-0, Pix: maria@exemplo.com, tel (68) 99999-1234, CEP 69900-000, valor R$ 1.500,00'}, 'endpoint': '/tools/anonimizador-documento-br'}, {'slug': 'anonimizador-laudo-ptbr', 'name': 'PT-BR Exam Report Anonymizer', 'example': {'text': 'Paciente: Maria Silva\nProntuario: 123456\nCNS: 123 4567 8901 2345\nConclusao: exame dentro da normalidade.'}, 'endpoint': '/tools/anonimizador-laudo-ptbr'}]
 
 # --- brazil-id-check ---
 
@@ -1898,13 +1898,14 @@ def _load_anonimizador_documento_br():
     """Anonimizador de Documento Brasileiro — own implementation, stdlib only.
 
     Removes Brazilian identifiers from free text and structured fields with
-    consistent tokens ([CPF_1], [TELEFONE_1]...) and an audit report of what
-    was removed (type + count, never the original value). Deterministic
-    pattern + checksum rules; no network, no stored data. Names are only
-    removed when labelled (Nome:/Paciente:/etc.) or listed in known_names —
-    free-text name detection is not claimed.
+    consistent tokens ([CPF_1], [CONTA_1]...) and an audit report of what was
+    removed (type + count, never the original value). Deterministic pattern +
+    checksum rules; no network, no stored data. Names and bank details are
+    removed when labelled (Nome:/Titular:/Banco:/Agência:/Conta:/Pix:) or, for
+    names, listed in known_names — unlabelled free-text names are not claimed.
     """
     import re
+    import unicodedata
 
     def _digits(s): return re.sub(r"\D", "", str(s or ""))
     def _cpf_ok(d):
@@ -1920,13 +1921,30 @@ def _load_anonimizador_documento_br():
             if (0 if v < 2 else 11 - v) != int(d[n]): return False
         return True
 
+    _KNOWN_BANKS = (
+        r"Banco do Brasil|Caixa Econômica Federal|Caixa Economica Federal|"
+        r"Itaú Unibanco|Itau Unibanco|Itaú|Itau|Bradesco|Santander|Nubank|"
+        r"Banco Inter|Inter|C6 Bank|BTG Pactual|Sicredi|Sicoob|Banco Safra|Safra|"
+        r"Banco Original|Neon|PagBank|Mercado Pago|PicPay|Banco Pan|Banco BMG|"
+        r"Banrisul|Banco do Nordeste|Banco da Amazônia|Banco da Amazonia"
+    )
+    _NAME_LABELS = (
+        r"nome completo|nome|paciente|cliente|titular da conta|titular|"
+        r"beneficiário|beneficiario|favorecido|recebedor|pagador|"
+        r"contratante|contratada|responsável|responsavel|"
+        r"representante legal|representante|sócio|socio|usuário|usuario|autor|réu|reu"
+    )
+
     class Anonymizer:
         def __init__(self, known_names=(), extra_patterns=()):
             self.tokens, self.counts = {}, {}
             self.known_names = [str(n) for n in known_names if str(n).strip()]
             self.extra = list(extra_patterns)  # (label, regex)
         def _tok(self, label, value):
-            key = (label, re.sub(r"\D", "", value) if label in ("CPF", "CNPJ", "TELEFONE", "CEP") else value.lower())
+            value = str(value).strip()
+            key = (label, re.sub(r"\D", "", value)
+                   if label in ("CPF", "CNPJ", "TELEFONE", "CEP", "AGENCIA", "CONTA")
+                   else value.lower())
             if key not in self.tokens:
                 n = sum(1 for (l, _) in self.tokens if l == label) + 1
                 self.tokens[key] = f"[{label}_{n}]"
@@ -1938,15 +1956,60 @@ def _load_anonimizador_documento_br():
                 if check and not check(_digits(v)): return v
                 return self._tok(label, v)
             return re.sub(pattern, rep, text, flags=flags)
+        def _labelled(self, text, label, pattern, flags=re.I):
+            """pattern must capture (prefix, value); prefix is kept, value tokenised."""
+            return re.sub(pattern,
+                          lambda m: m.group(1) + self._tok(label, m.group(2)),
+                          text, flags=flags)
         def text(self, text):
             t = str(text or "")
             for name in self.known_names:
                 t = re.sub(re.escape(name), lambda m: self._tok("NOME", m.group(0)), t, flags=re.I)
-            # labelled names: "Nome: Maria Silva" up to punctuation/newline
-            t = re.sub(r"((?:nome|paciente|cliente|titular|responsavel|responsável)\s*:\s*)([A-ZÀ-Ú][\wÀ-ú' ]{2,60}?)(?=[,;\n]|$)",
-                       lambda m: m.group(1) + self._tok("NOME", m.group(2).strip()), t, flags=re.I)
+            # Labelled names, with or without ':' — "Nome: Maria Silva",
+            # "Cliente Joao Santos CPF ..." (stops before the next label).
+            t = self._labelled(t, "NOME",
+                r"((?:^|(?<=[,;\n]))\s*(?:" + _NAME_LABELS + r")\s*(?::|=|-)?\s*)"
+                r"((?-i:[A-ZÀ-Ú])[\wÀ-ú']+"
+                r"(?:\s+(?:de|da|do|das|dos|e|(?-i:[A-ZÀ-Ú])[\wÀ-ú']+)){0,5}?)"
+                r"(?=\s+(?:CPF|CNPJ|RG|CNH|tel\.?|telefone|celular|e-mail|email|banco|"
+                r"agência|agencia|conta|pix|CEP|nascimento|valor)\b|[,;\n]|$)")
             for label, pat in self.extra:
                 t = self._sub(t, label, pat, flags=re.I)
+            # --- bank details (labelled) before email/CPF/phone so a Pix key
+            # is reported as PIX, not as the identifier type it happens to be.
+            t = self._labelled(t, "PIX",
+                r"((?:chave\s+pix|pix)\s*(?::|=|-)\s*)"
+                r"(\+?\d[\d\s().-]{7,}\d|[\w.+-]+@[\w-]+\.[\w.-]+|"
+                r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27,}|[^\s,;]{4,})")
+            t = self._labelled(t, "PIX",
+                r"((?:chave\s+pix)\s+)"
+                r"(\+?\d[\d\s().-]{7,}\d|[\w.+-]+@[\w-]+\.[\w.-]+|"
+                r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27,})")
+            t = self._labelled(t, "BANCO",
+                r"((?:banco|instituição financeira|instituicao financeira|"
+                r"instituição|instituicao)\s*(?::|=|-)\s*)"
+                r"([^,;\n]{2,50}?)(?=[,;\n]|$|\s+(?:agência|agencia|ag\.?|conta|cc|c/c)\b)")
+            # "dados bancários: Nubank, ag ..." / known bank on its own line
+            t = self._labelled(t, "BANCO",
+                r"((?:dados bancários|dados bancarios)\s*(?::|=|-)\s*)(" + _KNOWN_BANKS + r")\b")
+            t = re.sub(r"(?m)^(\s*)(" + _KNOWN_BANKS + r")(\s*)$",
+                       lambda m: m.group(1) + self._tok("BANCO", m.group(2)) + m.group(3),
+                       t, flags=re.I)
+            t = self._labelled(t, "BANCO",
+                r"((?:código|codigo)(?:\s+do)?\s+banco\s*(?::|=|-)?\s*)(\d{3})\b")
+            t = self._labelled(t, "AGENCIA",
+                r"((?:agência|agencia|ag\.?)\s*(?:n[ºo.]*)?\s*(?::|=|-)?\s*)"
+                r"(\d{3,6}(?:-\d)?)\b")
+            t = self._labelled(t, "CONTA",
+                r"((?:conta(?:\s+(?:corrente|poupança|poupanca|salário|salario))?|c/c|cc)"
+                r"\s*(?:n[ºo.]*)?\s*(?::|=|-)?\s*)"
+                r"(\d[\d.]{2,}\d(?:-\d)?|\d{4,}(?:-\d)?)\b")
+            t = self._labelled(t, "IBAN",
+                r"((?:iban)\s*(?::|=|-)?\s*)([A-Z]{2}\d{2}[\w ]{11,30})")
+            t = self._labelled(t, "CARTAO",
+                r"((?:cartão|cartao)(?:\s+de\s+crédito|\s+de\s+credito)?\s*(?::|=|-)?\s*)"
+                r"(\d{4}[\s-]\d{4}[\s-]\d{4}[\s-]\d{2,4}|\d{13,19})\b")
+            # --- general identifiers
             t = self._sub(t, "EMAIL", r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
             t = self._sub(t, "CNPJ", r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b", _cnpj_ok)
             t = self._sub(t, "CPF", r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", _cpf_ok)
@@ -1958,20 +2021,41 @@ def _load_anonimizador_documento_br():
             # street address: Rua/Av./Avenida/Travessa ... up to comma-number or newline
             t = re.sub(r"\b(?:Rua|Av\.?|Avenida|Travessa|Alameda|Estrada|Rodovia)\s+[^,\n;]{3,60}?(?:,\s*\d+)?(?=[,;\n]|$)",
                        lambda m: self._tok("ENDERECO", m.group(0)), t, flags=re.I)
-            t = self._sub(t, "RG", r"\bRG[:\s]*\d{1,2}\.?\d{3}\.?\d{3}-?[\dXx]\b")
-            t = re.sub(r"((?:nascimento|nasc\.?|data de nascimento)\s*:\s*)(\d{2}/\d{2}/\d{4})",
-                       lambda m: m.group(1) + self._tok("DATA_NASCIMENTO", m.group(2)), t, flags=re.I)
+            t = self._labelled(t, "RG",
+                r"((?:RG|registro geral)\s*(?::|=|-)?\s*)(\d{1,2}\.?\d{3}\.?\d{3}-?[\dXx])\b")
+            t = self._labelled(t, "CNH",
+                r"((?:CNH)\s*(?::|=|-)?\s*)(\d{9,11})\b")
+            t = self._labelled(t, "DATA_NASCIMENTO",
+                r"((?:data de nascimento|nascimento|nasc\.?)\s*(?::|=|-)\s*)(\d{2}/\d{2}/\d{4})")
             return t
         def fields(self, obj):
             if isinstance(obj, dict):
                 out = {}
                 for k, v in obj.items():
-                    lk = str(k).lower()
-                    if any(s in lk for s in ("cpf", "cnpj", "email", "telefone", "celular", "cep", "endereco", "endereço", "nome", "rg")) and isinstance(v, str):
-                        label = ("CPF" if "cpf" in lk else "CNPJ" if "cnpj" in lk else
-                                 "EMAIL" if "email" in lk else "CEP" if "cep" in lk else
-                                 "NOME" if "nome" in lk else "ENDERECO" if "endere" in lk else
-                                 "RG" if lk == "rg" else "TELEFONE")
+                    lk = unicodedata.normalize("NFKD", str(k).lower())
+                    lk = "".join(c for c in lk if not unicodedata.combining(c))
+                    parts = re.split(r"[^a-z0-9]+", lk)
+                    label = None
+                    if "cpf" in parts: label = "CPF"
+                    elif "cnpj" in parts: label = "CNPJ"
+                    elif "pix" in parts or lk in ("chave", "chave_pix"): label = "PIX"
+                    elif "agencia" in parts or lk == "ag": label = "AGENCIA"
+                    elif "conta" in parts and not any(s in parts for s in ("valor", "saldo", "total")): label = "CONTA"
+                    elif "banco" in parts or "instituicao" in parts: label = "BANCO"
+                    elif "iban" in parts: label = "IBAN"
+                    elif "cartao" in parts: label = "CARTAO"
+                    elif "email" in parts or "e-mail" in lk: label = "EMAIL"
+                    elif "cep" in parts: label = "CEP"
+                    elif "endereco" in parts or "logradouro" in parts: label = "ENDERECO"
+                    elif lk == "rg" or "rg" in parts: label = "RG"
+                    elif "cnh" in parts: label = "CNH"
+                    elif "nascimento" in parts: label = "DATA_NASCIMENTO"
+                    elif any(s in parts for s in ("telefone", "celular", "whatsapp", "fone")): label = "TELEFONE"
+                    elif (("nome" in parts and not any(s in parts for s in ("produto", "empresa", "arquivo", "banco")))
+                          or any(s in parts for s in ("titular", "beneficiario", "favorecido",
+                                  "recebedor", "pagador", "paciente"))):
+                        label = "NOME"
+                    if label and isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip():
                         out[k] = self._tok(label, v)
                     else:
                         out[k] = self.fields(v)
@@ -1993,8 +2077,9 @@ def _load_anonimizador_documento_br():
         if "anonymized_text" not in out and "anonymized_fields" not in out:
             raise ValueError("provide text and/or fields")
         out["report"] = anon.report()
-        out["note"] = ("Deterministic pattern+checksum removal. Names removed only when "
-                       "labelled or in known_names; review high-risk documents before sharing.")
+        out["note"] = ("Deterministic pattern+checksum removal. Names and bank details "
+                       "removed when labelled (or in known_names); unlabelled names may "
+                       "remain — review high-risk documents before sharing.")
         return out
 
     return SimpleNamespace(run=run)
@@ -2299,7 +2384,7 @@ MCP_TOOLS = [
     },
     {
         "name": "anonimizador-documento-br",
-        "title": "Brazilian Document Anonymizer",
+        "title": "Brazil Document Anonymizer LGPD",
         "description": (
             "Remove CPF/CNPJ (checksum-verified), phone, email, CEP, "
             "address and labelled names from PT-BR text and structured "
