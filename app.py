@@ -466,6 +466,11 @@ def _load_high_demand():
             phone_raw, email, site = g("phone", "telephone"), g("email"), g("website", "url", "site")
             phone = _digits(phone_raw)
             if phone.startswith("00"): phone = phone[2:]
+            default_cc = str(payload.get("default_country_code") or "55")
+            if default_cc == "55" and len(phone) in (10, 11) and not phone.startswith("55"):
+                phone = "55" + phone
+            elif default_cc and len(phone) <= 11 and not phone.startswith(default_cc):
+                phone = default_cc + phone.lstrip("0")
             email = email.lower()
             dom = _domain(site or email)
             keys = [k for k in (f"p:{phone}" if len(phone) >= 8 else "",
